@@ -24,9 +24,7 @@ function langDataTransformer() {
 export default defineConfig({
 	site: process.env.VERCEL_URL
 		? `https://${process.env.VERCEL_URL}`
-		: process.env.VERCEL_ENV === 'production'
-			? 'https://你的域名.vercel.app'
-			: 'http://localhost:4321',
+		: 'https://personal-technology-blog.vercel.app',
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		shikiConfig: {
