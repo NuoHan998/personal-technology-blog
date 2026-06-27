@@ -24,7 +24,7 @@ function langDataTransformer() {
 export default defineConfig({
 	site: process.env.VERCEL_URL
 		? `https://${process.env.VERCEL_URL}`
-		: 'https://personal-technology-blog.vercel.app',
+		: 'https://personal-technology-blog-wuzhengqing.vercel.app',
 	integrations: [mdx(), sitemap()],
 	markdown: {
 		shikiConfig: {
