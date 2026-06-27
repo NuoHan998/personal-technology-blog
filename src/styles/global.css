@@ -37,28 +37,27 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-/* === Neon Grid Background (position:fixed ::before) === */
+/* === Background Image Layer === */
 body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background-image: url('/bg.webp');
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+/* === Dark Overlay (keeps text readable on top of the image) === */
+html::before {
 	content: '';
 	position: fixed;
 	inset: 0;
 	z-index: 0;
 	pointer-events: none;
-	background-image:
-		repeating-linear-gradient(
-			0deg,
-			transparent,
-			transparent 3px,
-			rgba(255, 45, 149, 0.04) 3px,
-			rgba(255, 45, 149, 0.04) 5px
-		),
-		repeating-linear-gradient(
-			90deg,
-			transparent,
-			transparent 3px,
-			rgba(0, 240, 255, 0.04) 3px,
-			rgba(0, 240, 255, 0.04) 5px
-		);
+	background: rgba(10, 10, 15, 0.75);
 }
 
 /* === Scanline Overlay (subtle CRT texture) === */
