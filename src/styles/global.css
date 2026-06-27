@@ -1,0 +1,308 @@
+/*
+ * 霓虹赛博朋克主题 — Neon Cyberpunk Theme
+ * 纯 CSS，零依赖。系统字体栈。
+ * Design Tokens from /office-hours design doc
+ */
+
+:root {
+	/* === Design Tokens === */
+	--bg-primary: #0a0a0f;
+	--bg-card: #111118;
+	--bg-card-hover: #161622;
+	--text-primary: #e0e0e0;
+	--text-heading: #ffffff;
+	--text-muted: #8888aa;
+	--accent-neon-pink: #ff2d95;
+	--accent-cyber-cyan: #00f0ff;
+	--accent-glow: 0 0 12px var(--accent-cyber-cyan);
+	--accent-glow-pink: 0 0 12px var(--accent-neon-pink);
+	--border-subtle: rgba(255, 45, 149, 0.12);
+	--border-code: rgba(0, 240, 255, 0.3);
+	--radius: 8px;
+	--max-width: 760px;
+	--font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+	--font-body: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+
+/* === Reset & Base === */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+	margin: 0;
+	padding: 0;
+	font-family: var(--font-body);
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	line-height: 1.75;
+	font-size: 17px;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* === Neon Grid Background (position:fixed ::before) === */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image:
+		repeating-linear-gradient(
+			0deg,
+			transparent,
+			transparent 3px,
+			rgba(255, 45, 149, 0.04) 3px,
+			rgba(255, 45, 149, 0.04) 5px
+		),
+		repeating-linear-gradient(
+			90deg,
+			transparent,
+			transparent 3px,
+			rgba(0, 240, 255, 0.04) 3px,
+			rgba(0, 240, 255, 0.04) 5px
+		);
+}
+
+/* === Scanline Overlay (subtle CRT texture) === */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	pointer-events: none;
+	background: repeating-linear-gradient(
+		0deg,
+		transparent,
+		transparent 2px,
+		rgba(0, 0, 0, 0.03) 2px,
+		rgba(0, 0, 0, 0.03) 4px
+	);
+}
+
+/* === Main Content Area === */
+main {
+	position: relative;
+	z-index: 1;
+	width: var(--max-width);
+	max-width: calc(100% - 2em);
+	margin: 0 auto;
+	padding: 2em 1em 4em;
+}
+
+/* === Typography === */
+h1, h2, h3, h4, h5, h6 {
+	color: var(--text-heading);
+	line-height: 1.3;
+	margin: 1.5em 0 0.5em;
+}
+h1 {
+	font-size: 2.2em;
+	/* RGB chromatic aberration via text-shadow */
+	text-shadow:
+		2px 0 rgba(255, 0, 0, 0.5),
+		-2px 0 rgba(0, 255, 255, 0.5);
+	transition: text-shadow 0.4s;
+}
+h1:hover {
+	text-shadow:
+		4px 0 rgba(255, 0, 0, 0.7),
+		-4px 0 rgba(0, 255, 255, 0.7);
+}
+h2 { font-size: 1.6em; }
+h3 { font-size: 1.3em; }
+a {
+	color: var(--accent-cyber-cyan);
+	text-decoration: none;
+	transition: color 0.2s, text-shadow 0.2s;
+}
+a:hover {
+	color: var(--accent-neon-pink);
+	text-shadow: 0 0 8px rgba(255, 45, 149, 0.5);
+}
+
+/* === Code Blocks === */
+code {
+	font-family: var(--font-mono);
+	padding: 2px 6px;
+	background: rgba(0, 240, 255, 0.08);
+	border-radius: 4px;
+	font-size: 0.9em;
+	color: var(--accent-cyber-cyan);
+}
+pre {
+	padding: 1.2em 1.5em;
+	border-radius: var(--radius);
+	background: var(--bg-card) !important;
+	overflow-x: auto;
+	/* Neon left border — language color via data-language attribute */
+	border-left: 3px solid var(--accent-cyber-cyan);
+	box-shadow: 0 0 20px rgba(0, 240, 255, 0.06);
+	margin: 1.5em 0;
+}
+/* Language-specific neon left borders */
+pre[data-language="js"],
+pre[data-language="javascript"],
+pre[data-language="ts"],
+pre[data-language="typescript"] { border-left-color: #f0db4f; box-shadow: 0 0 20px rgba(240, 219, 79, 0.08); }
+pre[data-language="rust"]  { border-left-color: #f74c00; box-shadow: 0 0 20px rgba(247, 76, 0, 0.08); }
+pre[data-language="css"]   { border-left-color: var(--accent-neon-pink); box-shadow: 0 0 20px rgba(255, 45, 149, 0.08); }
+pre[data-language="python"]{ border-left-color: var(--accent-cyber-cyan); }
+pre[data-language="bash"],
+pre[data-language="sh"],
+pre[data-language="shell"]   { border-left-color: #00ff41; box-shadow: 0 0 20px rgba(0, 255, 65, 0.06); }
+pre > code {
+	all: unset;
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+	line-height: 1.6;
+	color: #d4d4d4;
+}
+
+/* === Blockquote === */
+blockquote {
+	border-left: 3px solid var(--accent-neon-pink);
+	padding: 0.5em 1em;
+	margin: 1.5em 0;
+	background: rgba(255, 45, 149, 0.05);
+	border-radius: 0 var(--radius) var(--radius) 0;
+	color: var(--text-muted);
+}
+hr {
+	border: none;
+	border-top: 1px solid var(--border-subtle);
+	margin: 2em 0;
+}
+img { max-width: 100%; border-radius: var(--radius); }
+
+/* === Tables === */
+table { width: 100%; border-collapse: collapse; margin: 1.5em 0; }
+th, td { padding: 0.6em 1em; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+th { color: var(--accent-cyber-cyan); font-weight: 600; }
+
+/* === Cards (blog post list) === */
+.card-list { list-style: none; padding: 0; margin: 0; }
+.card-list li {
+	margin-bottom: 1.2em;
+}
+.card-list a {
+	display: block;
+	background: var(--bg-card);
+	border: 1px solid var(--border-subtle);
+	border-radius: var(--radius);
+	padding: 1.5rem;
+	transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.card-list a:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0 24px rgba(0, 240, 255, 0.12);
+	border-color: var(--accent-cyber-cyan);
+}
+.card-list h2 { margin: 0 0 0.3em; font-size: 1.3em; }
+.card-list .meta { font-size: 0.85em; color: var(--text-muted); }
+.card-list .summary { margin-top: 0.5em; color: var(--text-primary); }
+.card-list .tags { margin-top: 0.6em; display: flex; gap: 0.4em; flex-wrap: wrap; }
+.card-list .tag {
+	font-size: 0.75em;
+	padding: 0.15em 0.6em;
+	border-radius: 4px;
+	background: rgba(0, 240, 255, 0.1);
+	color: var(--accent-cyber-cyan);
+	border: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+/* === Tags on post page === */
+.post-tags { display: flex; gap: 0.5em; flex-wrap: wrap; margin: 1em 0; }
+.post-tags .tag {
+	font-size: 0.8em;
+	padding: 0.2em 0.7em;
+	border-radius: 4px;
+	background: rgba(255, 45, 149, 0.1);
+	color: var(--accent-neon-pink);
+	border: 1px solid rgba(255, 45, 149, 0.2);
+}
+
+/* === Difficulty badge === */
+.difficulty {
+	display: inline-block;
+	font-size: 0.75em;
+	padding: 0.15em 0.6em;
+	border-radius: 4px;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+.difficulty-easy   { background: rgba(0, 255, 65, 0.1); color: #00ff41; border: 1px solid rgba(0, 255, 65, 0.2); }
+.difficulty-medium { background: rgba(240, 219, 79, 0.1); color: #f0db4f; border: 1px solid rgba(240, 219, 79, 0.2); }
+.difficulty-hard   { background: rgba(255, 45, 149, 0.1); color: var(--accent-neon-pink); border: 1px solid rgba(255, 45, 149, 0.2); }
+
+/* === Header === */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: rgba(10, 10, 15, 0.85);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border-subtle);
+}
+.site-header nav {
+	max-width: var(--max-width);
+	margin: 0 auto;
+	padding: 0.8em 1em;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.site-header .logo {
+	font-size: 1.1em;
+	font-weight: 700;
+	font-family: var(--font-mono);
+	color: var(--accent-cyber-cyan);
+	text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+}
+.site-header .logo a { color: inherit; }
+.site-header .nav-links { display: flex; gap: 1.5em; }
+.site-header .nav-links a { color: var(--text-primary); font-size: 0.95em; transition: color 0.2s; }
+.site-header .nav-links a:hover { color: var(--accent-neon-pink); text-shadow: none; }
+
+/* === Footer === */
+.site-footer {
+	text-align: center;
+	padding: 2em 1em;
+	color: var(--text-muted);
+	font-size: 0.85em;
+	border-top: 1px solid var(--border-subtle);
+	margin-top: 4em;
+}
+
+/* === Blog post page === */
+.post-header { margin-bottom: 2em; }
+.post-header .date { color: var(--text-muted); font-size: 0.9em; }
+.post-body { font-size: 1.05em; }
+
+/* === About page === */
+.about-section { margin: 2em 0; }
+
+/* === Responsive === */
+@media (max-width: 768px) {
+	:root { --max-width: 100%; }
+	body { font-size: 16px; }
+	h1 { font-size: 1.7em; }
+	.site-header .nav-links { gap: 1em; }
+}
+
+/* === prefers-reduced-motion === */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* === Screen reader only === */
+.sr-only {
+	border: 0; padding: 0; margin: 0;
+	position: absolute !important;
+	height: 1px; width: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

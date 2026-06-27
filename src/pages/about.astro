@@ -1,0 +1,46 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title="About" description="关于我和这个博客" />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>~/about<span style="color:var(--accent-neon-pink)">.md</span></h1>
+			<div class="about-section">
+				<h2>Hi, I'm 诺华 👋</h2>
+				<p>
+					一个全栈开发者，热爱用代码构建有趣的东西。
+					技术栈：TypeScript / Rust / Python / Spring Boot。
+				</p>
+				<p>
+					这个博客是我的一片自留地——记录踩过的坑、学到的东西、和（偶尔的）灵光一现。
+					纯静态，手写 CSS，Astro 驱动，部署在 Vercel。
+				</p>
+			</div>
+			<div class="about-section">
+				<h2>这个博客的技术栈</h2>
+				<ul>
+					<li><strong>框架：</strong>Astro（SSG 静态站点生成）</li>
+					<li><strong>样式：</strong>纯手写 CSS（零框架依赖）</li>
+					<li><strong>主题：</strong>霓虹赛博朋克——暗色 + neon pink + cyber cyan</li>
+					<li><strong>特效：</strong>CRT 开机动画 + Canvas 鼠标轨迹粒子 + 代码块语言霓虹线</li>
+					<li><strong>部署：</strong>Vercel（Git push 自动部署）</li>
+				</ul>
+			</div>
+			<div class="about-section">
+				<h2>联系我</h2>
+				<p>
+					GitHub: <a href="https://github.com/">github.com/你的用户名</a>
+				</p>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

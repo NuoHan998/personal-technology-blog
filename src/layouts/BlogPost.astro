@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, summary, pubDate, updatedDate, tags, difficulty } = Astro.props;
+---
+
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={title} description={summary} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<article>
+				<header class="post-header">
+					<h1>{title}</h1>
+					<div class="date">
+						<FormattedDate date={pubDate} />
+						{updatedDate && <span> &middot; 更新于 <FormattedDate date={updatedDate} /></span>}
+					</div>
+					<div class="post-tags">
+						{difficulty && <span class={`difficulty difficulty-${difficulty}`}>{difficulty === 'easy' ? '入门' : difficulty === 'medium' ? '进阶' : '硬核'}</span>}
+						{tags.map((tag: string) => <span class="tag">{tag}</span>)}
+					</div>
+				</header>
+				<div class="post-body">
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
